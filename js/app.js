@@ -121,6 +121,7 @@
   let estado = {
     progreso: Progreso.cargar(ALMACEN),
     ruta: null,
+    reto: null,
     indiceLeccion: 0,
     indicePaso: 0,
     pistasVistas: 0,
@@ -146,7 +147,7 @@
   let tabuladorLibre = false;
 
   const leccionActual = () => estado.ruta.lecciones[estado.indiceLeccion];
-  const pasoActual = () => leccionActual().pasos[estado.indicePaso];
+  const pasoActual = () => estado.reto?.paso || leccionActual().pasos[estado.indicePaso];
   const claveDe = (leccion, paso) => Progreso.clavePaso(estado.ruta.id, leccion.id, paso.id);
   const claveActual = () => claveDe(leccionActual(), pasoActual());
   const pasoHecho = (ruta, leccion, paso) =>
@@ -1042,18 +1043,24 @@
   function pintarPaso() {
     const leccion = leccionActual();
     const paso = pasoActual();
-    const codigoGuardado = estado.progreso.codigos[claveActual()];
+    const codigoGuardado = estado.reto ? leerIntento() : estado.progreso.codigos[claveActual()];
 
-    nodos.ubicacion.textContent =
-      'Lección ' + (estado.indiceLeccion + 1) + ' · ' + leccion.titulo +
-      ' · Paso ' + (estado.indicePaso + 1) + ' de ' + leccion.pasos.length;
+    nodos.ubicacion.textContent = estado.reto ? 'Práctica de Bitácora · ' + leccion.titulo
+      : 'Lección ' + (estado.indiceLeccion + 1) + ' · ' + leccion.titulo +
+        ' · Paso ' + (estado.indicePaso + 1) + ' de ' + leccion.pasos.length;
     nodos.titulo.textContent = paso.titulo;
-    nodos.texto.replaceChildren(
-      ...puentesAntesDelTexto(),
-      ...videosAntesDelTexto(),
-      ...crearBloquesDeTexto(paso.texto),
-      ...puentesDespuesDelTexto()
-    );
+    if (estado.reto) {
+      const volver = crear('a', { clase: 'bitacora-enlace', texto: 'Volver a Bitácora' });
+      volver.href = 'bitacora.html';
+      nodos.texto.replaceChildren(...crearBloquesDeTexto(paso.texto), volver);
+    } else {
+      nodos.texto.replaceChildren(
+        ...puentesAntesDelTexto(),
+        ...videosAntesDelTexto(),
+        ...crearBloquesDeTexto(paso.texto),
+        ...puentesDespuesDelTexto()
+      );
+    }
 
     nodos.codigo.value = codigoGuardado !== undefined ? codigoGuardado : paso.codigo;
     pintarBarraEditor();
@@ -1325,7 +1332,8 @@
 
     const quedanPistas = estado.pistasVistas < pistas.length;
     nodos.botonPista.hidden =
-      pistas.length === 0 || estado.solucionVisible || estado.confirmandoSolucion;
+      pistas.length === 0 || estado.solucionVisible || estado.confirmandoSolucion
+      || (!quedanPistas && !paso.solucion);
     nodos.botonPista.textContent = quedanPistas
       ? 'Dame una pista (' + estado.pistasVistas + '/' + pistas.length + ')'
       : 'Ver la solución';
@@ -1601,22 +1609,43 @@
     return ruta && estaDisponible(ruta) ? ruta : null;
   }
 
+  function limpiarEnlaceDeLeccion() {
+    const url = new URL(window.location.href);
+    if (!url.searchParams.has('leccion') && !url.searchParams.has('reto')) return;
+    url.searchParams.delete('leccion');
+    url.searchParams.delete('reto');
+    window.history.replaceState(null, '', url);
+  }
+
+  function leccionEnlazada(ruta) {
+    const parametros = new URLSearchParams(window.location.search);
+    const retoId = parametros.get('reto');
+    const indiceLeccion = ruta.lecciones.findIndex(leccion => leccion.id === (retoId || parametros.get('leccion')));
+    if (indiceLeccion < 0) return null;
+    const leccion = ruta.lecciones[indiceLeccion];
+    const reto = retoId ? BitacoraCurso.prepararReto(ruta, leccion) : null;
+    return { indiceLeccion, indicePaso: reto ? leccion.pasos.length - 1 : 0, reto };
+  }
+
   // Se llama al arrancar y cada vez que cambia el "#..." de la dirección.
   // "evento" solo existe cuando el cambio lo hizo el estudiante (no al arrancar).
   function alCambiarDireccion(evento) {
     guardarCodigoPendiente();
+    if (evento) limpiarEnlaceDeLeccion();
     const ruta = rutaDeLaDireccion();
     const turno = estado.turno + 1;
 
     if (ruta === null) {
-      estado = { ...estado, ruta: null, turno };
+      estado = { ...estado, ruta: null, reto: null, turno };
       actualizarProgreso(Progreso.cerrarRuta(estado.progreso));
     } else {
-      const ubicacion = buscarUbicacion(ruta, estado.progreso.ubicaciones[ruta.id]);
-      estado = { ...estado, ruta, ...ubicacion, ...AL_ABRIR_UN_PASO, turno };
-      actualizarProgreso(
-        Progreso.recordarUbicacion(estado.progreso, ruta.id, leccionActual().id, pasoActual().id)
-      );
+      const ubicacion = leccionEnlazada(ruta) || buscarUbicacion(ruta, estado.progreso.ubicaciones[ruta.id]);
+      estado = { ...estado, ruta, reto: null, ...ubicacion, ...AL_ABRIR_UN_PASO, turno };
+      if (!estado.reto) {
+        actualizarProgreso(
+          Progreso.recordarUbicacion(estado.progreso, ruta.id, leccionActual().id, pasoActual().id)
+        );
+      }
       prepararMotor();
     }
     cerrarMenu();
@@ -1657,10 +1686,12 @@
 
   function irA(indiceLeccion, indicePaso) {
     guardarCodigoPendiente();
+    limpiarEnlaceDeLeccion();
     estado = {
       ...estado,
       indiceLeccion,
       indicePaso,
+      reto: null,
       ...AL_ABRIR_UN_PASO,
       turno: estado.turno + 1,
     };
@@ -1785,7 +1816,25 @@
   function guardarCodigoPendiente() {
     if (temporizadorGuardado === null || estado.ruta === null) return;
     cancelarGuardadoPendiente();
+    if (estado.reto) {
+      escribirIntento(nodos.codigo.value);
+      return;
+    }
     actualizarProgreso(Progreso.guardarCodigo(estado.progreso, claveActual(), nodos.codigo.value));
+  }
+
+  function leerIntento() {
+    try { return ALMACEN.getItem(estado.reto.clave) ?? undefined; }
+    catch { return undefined; }
+  }
+
+  function escribirIntento(codigo) {
+    try {
+      if (codigo === null) ALMACEN.removeItem(estado.reto.clave);
+      else ALMACEN.setItem(estado.reto.clave, codigo);
+    } catch {
+      nodos.aviso.hidden = false;
+    }
   }
 
   // ---------- Acciones del estudiante ----------
@@ -1832,6 +1881,10 @@
       nodos.consola.classList.remove('consola--cargando');
       pintarResultado(resultado);
       const aprobado = resultado.error === null && resultado.resultados.every((r) => r.aprobada);
+      if (estado.reto) {
+        nodos.felicitacion.hidden = true;
+        return;
+      }
       if (aprobado) {
         const premio = completarPaso(clave);
         pintarAvance();
@@ -1956,7 +2009,8 @@
     if (!seguro) return;
     cancelarGuardadoPendiente();
     estado = { ...estado, turno: estado.turno + 1 };
-    actualizarProgreso(Progreso.olvidarCodigo(estado.progreso, claveActual()));
+    if (estado.reto) escribirIntento(null);
+    else actualizarProgreso(Progreso.olvidarCodigo(estado.progreso, claveActual()));
     pintarPaso();
   }
 

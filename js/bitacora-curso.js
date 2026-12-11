@@ -117,5 +117,78 @@
     return notas;
   }
 
-  globalThis.BitacoraCurso = Object.freeze({ prefijo, publicar, leer, leerTodos });
+  const variantes = {
+    'python:hola-python': {
+      texto: 'Escribe dos instrucciones que muestren tu ciudad favorita y un pasatiempo, cada uno en una línea distinta.',
+      pista: 'Usa print() una vez por mensaje y pon el texto entre comillas.',
+      solucion: 'print("Duitama")\nprint("Leer")',
+    },
+    'python:variables': {
+      texto: 'Guarda una comida que te gusta en la variable comida. Luego imprime un mensaje que use esa variable. Cambia solo el valor de la variable y verifica que cambie el mensaje.',
+      pista: 'Asigna el texto antes de mostrarlo. Puedes separar dos valores con una coma dentro de print().',
+      solucion: 'comida = "arepa"\nprint("Mi comida favorita es", comida)',
+    },
+    'python:numeros': {
+      texto: 'Imagina que ahorras 3000 pesos al día durante cinco días. Guarda ambas cantidades en variables e imprime el total. Prueba otro número de días.',
+      pista: 'Usa el operador * para multiplicar.',
+      solucion: 'ahorro_diario = 3000\ndias = 5\nprint(ahorro_diario * dias)',
+    },
+    'python:decisiones': {
+      texto: 'Guarda la temperatura en una variable. Si es menor que 15, muestra «Lleva chaqueta»; en otro caso, muestra «Puedes salir sin chaqueta». Prueba con 14, 15 y 16.',
+      pista: 'Usa if con < y deja el otro caso en else.',
+      solucion: 'temperatura = 15\nif temperatura < 15:\n    print("Lleva chaqueta")\nelse:\n    print("Puedes salir sin chaqueta")',
+    },
+    'python:bucles': {
+      texto: 'Con un bucle, muestra los puntos ganados en cada una de cinco rondas. La primera da 3 puntos y cada ronda aumenta en 3.',
+      pista: 'Recorre los números del 1 al 5 y multiplica el número de ronda por 3.',
+      solucion: 'for ronda in range(1, 6):\n    print(ronda * 3)',
+    },
+    'javascript:hola-mundo': {
+      texto: 'Muestra tres mensajes en la consola: un lugar, una actividad y una pregunta. Cambia el orden sin modificar el contenido de los mensajes.',
+      pista: 'Cada llamada a console.log() muestra un mensaje.',
+      solucion: 'console.log("¿A dónde vamos?");\nconsole.log("Caminar");\nconsole.log("Duitama");',
+    },
+    'javascript:variables': {
+      texto: 'Guarda tu ciudad en una constante y tu puntuación en una variable. Muestra ambos valores. Suma cinco puntos y vuelve a mostrarlos.',
+      pista: 'Usa const para el dato que permanece igual y let para la puntuación.',
+      solucion: 'const ciudad = "Duitama";\nlet puntos = 10;\nconsole.log(ciudad, puntos);\npuntos = puntos + 5;\nconsole.log(ciudad, puntos);',
+    },
+    'javascript:funciones': {
+      texto: 'Crea una función que reciba un precio y una cantidad, y devuelva el total. Úsala con dos compras diferentes y muestra ambos resultados.',
+      pista: 'Declara dos parámetros y usa return para devolver la multiplicación.',
+      solucion: 'function total(precio, cantidad) {\n  return precio * cantidad;\n}\nconsole.log(total(3000, 2));\nconsole.log(total(4500, 3));',
+    },
+    'sql:hola-sql': {
+      texto: 'Muestra solo el nombre y el precio de cada producto. Después invierte el orden de las columnas y ejecuta de nuevo para comparar.',
+      pista: 'Escribe las dos columnas entre SELECT y FROM, separadas por una coma.',
+      solucion: 'SELECT nombre, precio FROM productos;',
+    },
+  };
+
+  // Reutiliza el motor y el contexto del paso, con un borrador separado del ejercicio original.
+  function prepararReto(ruta, leccion) {
+    const base = leccion.pasos[leccion.pasos.length - 1];
+    if (!base) return null;
+    const clave = ruta.id + ':' + leccion.id;
+    const variante = variantes[clave];
+    const pruebas = variante ? [] : (base.pruebas || []);
+    const texto = variante
+      ? [variante.texto, 'Ejecuta tu código y comprueba el resultado con un valor distinto.']
+      : [
+        'Resuelve el ejercicio sin mirar tu código anterior. Después, cambia una entrada o agrega un caso que no hayas probado.',
+        ...(Array.isArray(base.texto) ? base.texto : [base.texto]).filter(parrafo => typeof parrafo === 'string'),
+        'Explica con tus palabras qué cambió en el resultado antes de dar el reto por dominado.',
+      ];
+    const paso = {
+      ...base,
+      titulo: 'Reto sin ayuda · ' + leccion.titulo,
+      texto, pruebas,
+      codigo: variante ? '' : base.codigo,
+      pistas: variante ? [variante.pista] : (base.pistas || []),
+      solucion: variante?.solucion || base.solucion || '',
+    };
+    return { clave: 'aprender-a-programar:bitacora-intento:v1:' + clave, paso };
+  }
+
+  globalThis.BitacoraCurso = Object.freeze({ prefijo, publicar, leer, leerTodos, prepararReto });
 })();

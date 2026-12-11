@@ -18,6 +18,7 @@ main{min-width:0;min-height:0;display:flex;flex-direction:column}.head{padding:2
 .list-view{position:absolute;inset:0;overflow:auto;padding:24px 28px}.list-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(290px,100%),1fr));align-items:start;gap:16px}.list-grid .card{position:relative;width:auto!important;transform:none!important}.list-grid .card-head{cursor:default}
 dialog{max-height:calc(100dvh - 26px);width:min(535px,calc(100% - 26px));padding:0;border:1px solid #47495d;border-radius:17px;background:#20222d;color:var(--fg);box-shadow:0 20px 80px #0008}dialog::backdrop{background:#0c0d16b8;backdrop-filter:blur(3px)}.dialog-main{padding:20px 22px 23px}.dialog-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:17px}.dialog-head h2{margin:0;font-size:22px;letter-spacing:-.025em}.fields{display:grid;gap:13px}.field{display:grid;gap:6px;font-size:14px;color:#dedfed}.field small{color:var(--muted);font-size:12px}.field input,.field textarea,.field select{width:100%;background:#151720;color:var(--fg);border:1px solid #45485c;border-radius:8px;padding:9px 10px;min-height:41px}.field textarea{resize:vertical;min-height:96px;line-height:1.5}.field .code-input,.field .highlight-preview{font:14px/1.55 Consolas,monospace;tab-size:4}.field .highlight-preview{max-height:145px;overflow:auto;margin:0;background:#121521;color:#e1e8f8;padding:9px;border:1px solid #333748;border-radius:8px}.field-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.actions{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:8px;margin-top:18px}.actions .danger{margin-right:auto}.results{margin-top:12px;display:grid;gap:5px;max-height:45vh;overflow:auto}.result{display:grid;gap:3px;border-radius:7px;padding:10px 12px;background:#292b3a;text-align:left;overflow-wrap:anywhere}.result small,.help-list{color:#c2c4d7}.help-list dt{font-weight:700;color:var(--fg);margin-top:13px}.help-list dd{margin:4px 0 0;line-height:1.5}.toast{z-index:12;position:fixed;bottom:80px;left:50%;transform:translateX(-50%);max-width:calc(100% - 26px);width:max-content;background:#343047;border:1px solid #5c5475;color:#fff;border-radius:10px;padding:10px 16px;font-size:14px;box-shadow:0 5px 22px #0007}
 [hidden]{display:none!important}
+.card-tools{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:10px}.card-tools button,.card-tools a,.branch-toggle{display:inline-flex;align-items:center;gap:5px;padding:5px 7px;border:1px solid #45495e;border-radius:7px;color:#d2d6eb;background:#242638;font-size:12px;text-decoration:none}.card-tools .ico,.branch-toggle .ico{width:14px;height:14px}.card-tools button[aria-pressed=true]{border-color:#81b99d;color:var(--mint)}.branch-toggle{margin-top:8px}.branch-toggle .ico{transition:transform .16s}.branch-toggle[aria-expanded=false] .ico{transform:rotate(-90deg)}.error-label{margin:10px 0 3px;color:var(--accent);font-size:12px;font-weight:700}.card[data-type=error] .error-label+.inline-field{background:#171924;padding:4px 6px}.notes-filter{display:flex;gap:6px;margin:0 0 15px;flex-wrap:wrap}.notes-filter .secondary{padding:6px 10px}.notes-filter [aria-pressed=true]{background:var(--mint);color:#173427;border-color:var(--mint)}.review-source{margin-top:12px;color:var(--violet);font-size:14px;padding:0;text-decoration:underline}.lesson .card-tools a{margin-top:0}.lesson .card-tools button,.lesson .card-tools a{font-size:12px}.dock [data-kind=error]{color:#f5b2d2}
 .viewport,.card-head{user-select:none}.viewport :is(input,textarea,pre,.lesson-steps){user-select:text}.viewport:is(.grabbing,.panning-ready) *{user-select:none}.viewport.panning-ready,.viewport.panning-ready .card,.viewport.panning-ready .inline-field{cursor:grab}.viewport.grabbing .card.dragging-card{z-index:1;box-shadow:0 12px 30px #0008}.card-head .drag-grip{width:15px;height:15px;color:var(--muted);opacity:.7}.card-head:has(.drag-grip):hover .drag-grip{opacity:1}.list-view .drag-grip{display:none}
 .wire.course-wire{stroke:#8fcbb5;stroke-width:2.5;opacity:.78}.wire-dot.course-wire-dot{fill:#b9f5d5}.map-count{display:block;margin-top:10px;color:var(--accent);font-size:12px;font-weight:650}.card[data-course-group]{border-top-width:3px}.board-item[data-board=mapa-del-curso]{color:var(--mint);font-weight:650}
 .course-link{display:block;margin:0 7px 16px;color:var(--mint);font-size:13px}.lesson{margin:10px 0;padding:9px;background:#181b25;border:1px solid #393e54;border-radius:9px}.lesson-label{display:block;color:var(--mint);font-size:12px;font-weight:700}.lesson summary{font-size:14px;cursor:pointer}.lesson-steps{display:grid;gap:8px;max-height:185px;overflow:auto;margin:9px 0 0;padding-left:18px;color:#dddfee;font-size:13px}.lesson-steps p{font-size:13px}.lesson a{display:inline-block;color:#c4d8ff;margin-top:8px;font-size:12px}.lesson .code pre{max-height:124px}.course-personal{display:block;margin:9px 0 3px;color:#c2c4d6;font-size:12px}
@@ -28,6 +29,7 @@ dialog{max-height:calc(100dvh - 26px);width:min(535px,calc(100% - 26px));padding
 @media(max-width:760px){.app{grid-template-columns:1fr}.sidebar{position:fixed;inset:0 auto 0 0;width:242px;box-shadow:10px 0 40px #0008;display:none}.sidebar.open{display:flex}.mobile{display:inline-grid}.brand .mobile{margin-left:auto}.head{padding:15px 12px 0}.head-top{gap:6px}.head-title{gap:4px}.head-actions .primary span{display:none}.head-actions .primary{padding:9px}.head-bottom{margin-top:9px}.saved{font-size:11px}.tab{padding:8px 9px 10px}.list-view{padding:15px}.minimap{right:8px;bottom:100px;width:106px;height:69px}.zoom{right:8px;bottom:55px}.dock{bottom:8px}.dock button{padding:6px;font-size:12px}.toast{bottom:113px}}
 @media(max-width:350px){.dock button span{display:none}.tab{font-size:12px}}
 @media(max-width:510px){.dock button span,.saved>span{display:none}.dock button{min-width:39px;min-height:36px;justify-content:center}.tab{padding-inline:7px}.head-bottom{gap:4px}}
+@media(max-width:390px){.dock{gap:1px}.dock button{min-width:34px;padding-inline:5px}}
 @media(prefers-reduced-motion:no-preference){button{transition:background-color .15s,color .15s} }
 </style>
 </head>
@@ -60,13 +62,22 @@ dialog{max-height:calc(100dvh - 26px);width:min(535px,calc(100% - 26px));padding
     <div class="viewport" id="viewport" role="tabpanel" aria-label="Lienzo de ideas" tabindex="0">
       <div class="world" id="world"><svg class="wires" id="wires" width="1" height="1" aria-label="Conexiones"></svg><div id="cards"></div></div>
     </div>
-    <div id="notes" class="list-view" role="tabpanel" aria-label="Apuntes" hidden><div id="list-grid" class="list-grid"></div></div>
+    <div id="notes" class="list-view" role="tabpanel" aria-label="Apuntes" hidden>
+      <div class="notes-filter" aria-label="Filtrar apuntes">
+        <button class="secondary" data-action="notes-filter" data-filter="all">Todos</button>
+        <button class="secondary" data-action="notes-filter" data-filter="error">Errores</button>
+        <button class="secondary" data-action="notes-filter" data-filter="flash">Fichas</button>
+        <button class="secondary" data-action="notes-filter" data-filter="practice">Retos pendientes</button>
+      </div>
+      <div id="list-grid" class="list-grid"></div>
+    </div>
     <div id="review" class="review-view" role="tabpanel" aria-label="Repaso" hidden></div>
     <div class="empty" id="empty" hidden><h2>Tu tablero está vacío</h2><p>Añade una nota, un ejemplo de código o una idea.</p><button class="primary" data-action="add" data-kind="note">Crear primera nota</button></div>
     <div class="hint" id="hint"><kbd>Espacio</kbd> + arrastrar para moverte</div>
     <div class="dock" id="dock" aria-label="Herramientas de escritura">
       <button data-action="add" data-kind="note" aria-label="Nueva nota"><i data-icon="note"></i><span>Nota</span></button>
       <button data-action="add" data-kind="code" aria-label="Nuevo bloque de código"><i data-icon="code"></i><span>Código</span></button>
+      <button data-action="add" data-kind="error" aria-label="Registrar error"><i data-icon="bug"></i><span>Error</span></button>
       <button data-action="add" data-kind="idea" aria-label="Nueva idea"><i data-icon="idea"></i><span>Idea</span></button>
       <button data-action="add" data-kind="task" aria-label="Nueva lista de tareas"><i data-icon="tasks"></i><span>Tareas</span></button>
       <button data-action="add" data-kind="flash" aria-label="Nueva ficha de repaso" title="Nueva ficha de repaso"><i data-icon="repeat"></i><span>Ficha</span></button>
@@ -98,7 +109,9 @@ const icons={
  close:'<path d="m6 6 12 12M6 18 18 6"/>',menu:'<path d="M4 6h16M4 12h16M4 18h16"/>',
  repeat:'<path d="m16 3 4 4-4 4m4-4H9a5 5 0 0 0-5 5m4 9-4-4 4-4m-4 4h11a5 5 0 0 0 5-5"/>',
  home:'<path d="m3 10 9-7 9 7M5 9v11h14V9m-9 11v-6h4v6"/>',
- grip:'<path d="M8 5h.01M16 5h.01M8 12h.01M16 12h.01M8 19h.01M16 19h.01" stroke-width="3"/>'
+ grip:'<path d="M8 5h.01M16 5h.01M8 12h.01M16 12h.01M8 19h.01M16 19h.01" stroke-width="3"/>',
+ bug:'<path d="m9 4 2 3m4-3-2 3M3 11h4m10 0h4M3 17h4m10 0h4"/><rect x="7" y="7" width="10" height="13" rx="5"/><path d="M12 12v8"/>',
+ chevron:'<path d="m6 9 6 6 6-6"/>'
 };
 const icon=name=>'<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+icons[name]+'</svg>';
 for(const el of document.querySelectorAll('[data-icon]')) el.innerHTML=icon(el.dataset.icon);
@@ -107,10 +120,10 @@ const viewport=$('viewport'),world=$('world'),dialog=$('dialog');
 const key='bitacora-programacion:v1';
 const courseBridge=globalThis.BitacoraCurso;
 const courseMapId='mapa-del-curso';
-const kinds={note:'Nota',code:'Código',idea:'Idea',task:'Tareas',flash:'Ficha'};
+const kinds={note:'Nota',code:'Código',idea:'Idea',task:'Tareas',flash:'Ficha',error:'Error'};
 const colors={violet:'Lavanda',mint:'Menta',amber:'Durazno',blue:'Azul',rose:'Rosa'};
 const colorHex={violet:'#cbb9ff',mint:'#b9f5d5',amber:'#ffcf9e',blue:'#afcbff',rose:'#f5b2d2'};
-const defaultColors={note:'blue',code:'mint',idea:'violet',task:'amber',flash:'rose'};
+const defaultColors={note:'blue',code:'mint',idea:'violet',task:'amber',flash:'rose',error:'rose'};
 const sizes={detail:.65,normal:1,large:1.3};
 const languages={python:'Python',javascript:'JavaScript',typescript:'TypeScript',html:'HTML',css:'CSS',sql:'SQL',json:'JSON',text:'Texto plano'};
 const sample={
@@ -132,7 +145,7 @@ function load(){
  return validate(sample);
 }
 let data=load(),mode='map',selected=null,connecting=false,source=null;
-let inlineEdit=null,reviewId=null,reviewAnswer=false,reviewed=0,coursePending=false;
+let inlineEdit=null,reviewId=null,reviewAnswer=false,reviewed=0,coursePending=false,notesFilter='all',flashSelection=null;
 const cameras=new Map();
 let camera={x:0,y:0,z:1},pendingFit=false,miniBounds=null,toastTimer;
 let pointer=null,pinch=null,spacePan=false,blockClick=false,lastDrag=-Infinity,motionFrame=0,pendingCard=null;
@@ -175,6 +188,9 @@ function validate(value){
     ...(course?{course}:{}),
     ...(/^overview$|^route-[a-z0-9-]{1,70}$/.test(card.courseGroup||'')?{courseGroup:card.courseGroup}:{}),
     ...(card.coursePinned===true?{coursePinned:true}:{}),
+    ...(typeof card.origin==='string'&&/^[\w-]{1,96}$/.test(card.origin)?{origin:card.origin}:{}),
+    ...(course&&card.mastered===true?{mastered:true}:{}),
+    ...(card.type==='error'?{message:cut(card.message,4000),fix:cut(card.fix,14000)}:{}),
     ...(card.type==='flash'?{due:Number.isFinite(card.due)?clamp(card.due,0,8640000000000000):0,streak:Number.isInteger(card.streak)?clamp(card.streak,0,4):0}:{})};
   });
   const links=[],used=new Set();
@@ -183,7 +199,8 @@ function validate(value){
    const tag=pair.slice().sort().join(':');
    if(!used.has(tag)){used.add(tag);links.push(pair);}
   }
-  return {id:idFor(item.id,seenBoards),title:cut(item.title,90)||'Tablero',cards,links};
+  const collapsed=Array.isArray(item.collapsed)?[...new Set(item.collapsed.filter(group=>typeof group==='string'&&/^route-[a-z0-9-]{1,70}$/.test(group)))]:[];
+  return {id:idFor(item.id,seenBoards),title:cut(item.title,90)||'Tablero',cards,links,...(collapsed.length?{collapsed}:{})};
  });
  const dismissed=Array.isArray(value.dismissed)?value.dismissed.filter(id=>typeof id==='string'&&/^[a-z0-9-]{1,70}:[a-z0-9-]{1,70}$/.test(id)).slice(0,20000):[];
  return {version:1,active:seenBoards.has(value.active)?value.active:boards[0].id,boards,dismissed};
@@ -309,7 +326,9 @@ function inlineMarkup(card,field,index){
  const placeholder=label=>'<span class="inline-placeholder">'+label+'</span>';
  switch(field){
   case 'title':return esc(card.title);
-  case 'text':return '<p>'+(card.text?noteMarkup(card.text):placeholder(card.type==='flash'?'Escribe la respuesta…':'Escribe un apunte…'))+'</p>';
+  case 'text':return '<p>'+(card.text?noteMarkup(card.text):placeholder(card.type==='flash'?'Escribe la respuesta…':card.type==='error'?'Describe qué causó el fallo…':'Escribe un apunte…'))+'</p>';
+  case 'message':return '<p>'+(card.message?esc(card.message):placeholder('Pega el mensaje o describe el fallo…'))+'</p>';
+  case 'fix':return '<p>'+(card.fix?noteMarkup(card.fix):placeholder('Escribe cómo lo solucionaste…'))+'</p>';
   case 'code':return '<pre><code>'+(card.code?highlight(card.code,card.lang):placeholder('Escribe o pega código…'))+'</code></pre>';
   case 'task':return esc(card.tasks[index].text)||placeholder('Escribe la tarea…');
  }
@@ -317,13 +336,42 @@ function inlineMarkup(card,field,index){
 function fieldAttrs(field,label,index){
  return ' class="inline-field" data-inline="'+field+'" tabindex="0" role="button" aria-label="'+label+'" title="'+label+'"'+(index===undefined?'':' data-task-index="'+index+'"');
 }
-function courseHTML(lesson){
+function courseHTML(card){
+ const lesson=card.course;
  if(!lesson)return '';
  const complete=lesson.pasos.length===lesson.total;
  const details=lesson.pasos.map(step=>'<li><strong>'+esc(step.titulo)+'</strong>'+(step.idea?'<p>'+noteMarkup(step.idea)+'</p>':'')+'</li>').join('');
  const example=lesson.ejemplo?'<details class="code"><summary>Ejemplo en '+esc(languages[lesson.ejemplo.lang]||lesson.ejemplo.lang)+'</summary><pre tabindex="0"><code>'+highlight(lesson.ejemplo.codigo,lesson.ejemplo.lang)+'</code></pre></details>':'';
+ const route='#'+encodeURIComponent(lesson.ruta),lessonId=encodeURIComponent(lesson.leccion);
+ const status=card.mastered?'Lo resolví sin ayuda':'Marcar como resuelto sin ayuda';
  return '<section class="lesson"><span class="lesson-label">'+(complete?'Lección completada':lesson.pasos.length+' de '+lesson.total+' pasos completados')+'</span><details open><summary>Resumen del curso</summary><ul class="lesson-steps">'+details+'</ul></details>'+example+
-  '<a target="_blank" rel="noopener" href="./index.html#'+encodeURIComponent(lesson.ruta)+'">Abrir ruta</a></section><span class="course-personal">Mis apuntes</span>';
+  '<div class="card-tools"><a target="_blank" rel="noopener" href="./index.html?leccion='+lessonId+route+'">Abrir lección</a><a target="_blank" rel="noopener" href="./index.html?reto='+lessonId+route+'">Practicar reto</a>'+
+  '<button data-action="mastery" aria-pressed="'+Boolean(card.mastered)+'">'+icon('check')+status+'</button></div></section><span class="course-personal">Mis apuntes</span>';
+}
+function collapsedGroup(card){
+ const groups=board().collapsed||[];
+ if(!groups.length)return null;
+ const visited=new Set();
+ for(let current=card;current&&!visited.has(current.id);current=cardBy(current.origin)){
+  if(current.course){
+   const group=routeGroup(current.course.ruta);
+   return groups.includes(group)?group:null;
+  }
+  visited.add(current.id);
+ }
+ return null;
+}
+function branchControl(card){
+ if(!card.courseGroup?.startsWith('route-'))return '';
+ const folded=Boolean(board().collapsed?.includes(card.courseGroup));
+ return '<button class="branch-toggle" data-action="branch-toggle" aria-expanded="'+!folded+'" aria-label="'+(folded?'Desplegar ':'Plegar ')+esc(card.title)+'">'+icon('chevron')+(folded?'Desplegar rama':'Plegar rama')+'</button>';
+}
+function toggleBranch(card){
+ const groups=new Set(board().collapsed||[]);
+ if(groups.has(card.courseGroup))groups.delete(card.courseGroup);
+ else groups.add(card.courseGroup);
+ board().collapsed=[...groups];save();render();
+ $('cards').querySelector('[data-id="'+card.id+'"] [data-action=branch-toggle]')?.focus({preventScroll:true});
 }
 function courseGraph(){
  const root=board().cards.find(card=>card.courseGroup==='overview');
@@ -355,16 +403,22 @@ function courseCount(card){
  return '<span class="map-count">'+label+'</span>';
 }
 function cardHTML(card,map){
- const kindIcon=card.type==='task'?'tasks':card.type==='flash'?'repeat':card.type;
+ const kindIcon={task:'tasks',flash:'repeat',error:'bug'}[card.type]||card.type;
  const kind=kinds[card.type];
- const text=(card.type==='task'||card.type==='code')&&!card.text?'':'<div'+fieldAttrs('text',card.type==='flash'?'Editar respuesta':'Editar apunte')+'>'+inlineMarkup(card,'text')+'</div>';
- const code=card.type==='code'?'<div class="code"><div class="code-tools"><span>'+languages[card.lang]+'</span><button class="icon-button" data-action="copy" aria-label="Copiar código" title="Copiar código">'+icon('copy')+'</button></div><div'+fieldAttrs('code','Editar código')+'>'+inlineMarkup(card,'code')+'</div></div>':'';
+ const error=card.type==='error';
+ const text=(card.type==='task'||card.type==='code')&&!card.text?'':'<div'+fieldAttrs('text',card.type==='flash'?'Editar respuesta':error?'Editar la causa':'Editar apunte')+'>'+inlineMarkup(card,'text')+'</div>';
+ const code=card.type==='code'||error?'<div class="code"><div class="code-tools"><span>'+languages[card.lang]+'</span><button class="icon-button" data-action="copy" aria-label="Copiar código" title="Copiar código">'+icon('copy')+'</button></div><div'+fieldAttrs('code','Editar código')+'>'+inlineMarkup(card,'code')+'</div></div>':'';
+ const errorFields=error?'<div class="error-label">Mensaje o síntoma</div><div'+fieldAttrs('message','Editar mensaje del error')+'>'+inlineMarkup(card,'message')+'</div>'+code+
+  '<div class="error-label">Causa</div>'+text+'<div class="error-label">Solución</div><div'+fieldAttrs('fix','Editar solución')+'>'+inlineMarkup(card,'fix')+'</div>':'';
  const tasks=card.type==='task'?'<ul class="task-list">'+card.tasks.map((task,index)=>'<li><input type="checkbox" data-task="'+index+'" aria-label="'+esc(task.text||'Tarea sin nombre')+'" '+(task.done?'checked':'')+'><span'+fieldAttrs('task','Editar tarea',index)+'>'+inlineMarkup(card,'task',index)+'</span></li>').join('')+'</ul><button class="task-add" data-action="task-add">+ Añadir tarea</button>':'';
  const style=map?' style="left:'+card.x+'px;top:'+card.y+'px;transform:scale('+sizes[card.size]+');transform-origin:0 0"':'';
  const group=card.courseGroup?' data-course-group="'+card.courseGroup+'"':'';
  const caption=card.course?'Lección · '+esc(card.course.nombreRuta):card.courseGroup==='overview'?'Progreso':card.courseGroup?'Ruta':kind;
  const grip=map?'<span class="drag-grip" title="Arrastra para mover la tarjeta">'+icon('grip')+'</span>':'';
- return '<article tabindex="0" class="card" data-id="'+card.id+'" data-type="'+card.type+'" data-color="'+card.color+'"'+style+group+' aria-label="'+esc(card.title)+'"><div class="card-head"><span class="kind">'+icon(kindIcon)+caption+'</span><span class="row">'+grip+'<button class="icon-button" data-action="edit-card" aria-label="Editar '+esc(card.title)+'" title="Editar tarjeta">'+icon('pencil')+'</button></span></div><div class="card-body"><h2'+fieldAttrs('title',card.type==='flash'?'Editar pregunta':'Editar título')+'>'+inlineMarkup(card,'title')+'</h2>'+courseHTML(card.course)+text+code+tasks+courseCount(card)+'</div></article>';
+ const tools=(card.course?'<button data-action="from-error">'+icon('bug')+'Registrar error</button>':'')+
+  (!card.courseGroup&&card.type!=='flash'?'<button data-action="from-flash">'+icon('repeat')+'Crear ficha</button>':'')+
+  (cardBy(card.origin)?'<button data-action="view-origin">Ver origen</button>':'');
+ return '<article tabindex="0" class="card" data-id="'+card.id+'" data-type="'+card.type+'" data-color="'+card.color+'"'+style+group+' aria-label="'+esc(card.title)+'"><div class="card-head"><span class="kind">'+icon(kindIcon)+caption+'</span><span class="row">'+grip+'<button class="icon-button" data-action="edit-card" aria-label="Editar '+esc(card.title)+'" title="Editar tarjeta">'+icon('pencil')+'</button></span></div><div class="card-body"><h2'+fieldAttrs('title',card.type==='flash'?'Editar pregunta':'Editar título')+'>'+inlineMarkup(card,'title')+'</h2>'+courseHTML(card)+(error?errorFields:text+code)+tasks+courseCount(card)+(map?branchControl(card):'')+(tools?'<div class="card-tools">'+tools+'</div>':'')+'</div></article>';
 }
 function refreshGeometry(){
  if(mode==='map'){drawLinks();drawMini();}
@@ -400,7 +454,7 @@ function beginInline(host,card){
  const before=field==='task'?card.tasks[index].text:card[field];
  const input=document.createElement(field==='title'||field==='task'?'input':'textarea');
  input.className='inline-input';input.value=before;
- input.maxLength={title:120,text:14000,code:30000,task:500}[field];
+ input.maxLength={title:120,text:14000,code:30000,task:500,message:4000,fix:14000}[field];
  input.setAttribute('aria-label',host.getAttribute('aria-label'));
  if(field==='code')input.spellcheck=false;
  if(input.matches('textarea'))input.rows=clamp(before.split('\n').length+1,3,8);
@@ -429,6 +483,7 @@ function render(){
  const map=mode==='map',list=mode==='list',review=mode==='review';
  viewport.hidden=!map;$('notes').hidden=!list;$('review').hidden=!review;
  const notes=isCourseMap()?board().cards.filter(card=>!card.courseGroup):board().cards;
+ const filtered=notes.filter(card=>notesFilter==='all'||(notesFilter==='practice'?card.course&&!card.mastered:card.type===notesFilter));
  $('empty').hidden=review||(list?notes:board().cards).length>0;$('dock').hidden=review;
  document.querySelector('.head-actions').hidden=review;
  $('zoom').hidden=!map;$('minimap').hidden=!map||!board().cards.length;$('hint').hidden=!map;
@@ -436,8 +491,9 @@ function render(){
  document.querySelector('[data-action=map]').setAttribute('aria-selected',map);
  document.querySelector('[data-action=list]').setAttribute('aria-selected',list);
  document.querySelector('[data-action=review]').setAttribute('aria-selected',review);
- $('cards').innerHTML=map?board().cards.map(card=>cardHTML(card,true)).join(''):'';
- $('list-grid').innerHTML=list?notes.map(card=>cardHTML(card,false)).join(''):'';
+ $('cards').innerHTML=map?board().cards.filter(card=>!collapsedGroup(card)).map(card=>cardHTML(card,true)).join(''):'';
+ for(const button of $('notes').querySelectorAll('[data-filter]'))button.setAttribute('aria-pressed',button.dataset.filter===notesFilter);
+ $('list-grid').innerHTML=list?(filtered.map(card=>cardHTML(card,false)).join('')||(notes.length?'<p>No hay apuntes en este filtro.</p>':'')):'';
  paintSelection();
  if(map){layoutCourseMap();drawLinks();paintCamera();}
  if(review)renderReview();
@@ -469,7 +525,8 @@ function renderReview(){
  }
  const days=intervals[Math.min(card.streak||0,intervals.length-1)];
  const actions=reviewAnswer?'<div class="review-answer"><p>'+noteMarkup(card.text)+'</p></div><div class="row"><button class="secondary" data-action="review-again">Repetir en 10 min</button><button class="primary" data-action="review-known">La recordé · '+days+(days===1?' día':' días')+'</button></div>':'<div class="row"><button class="primary" data-action="review-show">Mostrar respuesta</button></div>';
- $('review').innerHTML='<div class="review-wrap">'+top+'<div class="review-card"><div class="kind">'+icon('repeat')+'Ficha de repaso</div><h3>'+esc(card.title)+'</h3>'+actions+'</div></div>';
+ const origin=cardBy(card.origin)?'<button class="review-source" data-action="review-origin">Volver al apunte de origen</button>':'';
+ $('review').innerHTML='<div class="review-wrap">'+top+'<div class="review-card"><div class="kind">'+icon('repeat')+'Ficha de repaso</div><h3>'+esc(card.title)+'</h3>'+actions+origin+'</div></div>';
 }
 function gradeReview(known){
  const card=cardBy(reviewId);
@@ -506,7 +563,7 @@ function layoutCourseMap(){
  for(const {card,lessons} of branches){
   const firstY=y;
   place(card,414,y+14);
-  for(const lesson of lessons){
+  for(const lesson of lessons.filter(item=>elements.has(item.id))){
    place(lesson,798,y);
    y+=height(lesson)+48;
   }
@@ -630,7 +687,7 @@ function options(obj,value){
  return Object.entries(obj).map(([k,v])=>'<option value="'+k+'" '+(value===k?'selected':'')+'>'+v+'</option>').join('');
 }
 function newCard(type){
- return {id:uid(),type,color:defaultColors[type],size:'normal',title:'',text:'',lang:type==='code'?'python':'text',code:'',tasks:[],...(type==='flash'?{due:0,streak:0}:{})};
+ return {id:uid(),type,color:defaultColors[type],size:'normal',title:'',text:'',lang:type==='code'?'python':'text',code:'',tasks:[],...(type==='flash'?{due:0,streak:0}:{}),...(type==='error'?{message:'',fix:''}:{})};
 }
 function placeCard(card,position){
  const width=$('stage').clientWidth,height=$('stage').clientHeight;
@@ -639,6 +696,19 @@ function placeCard(card,position){
   while(board().cards.some(item=>Math.abs(item.x-x)<100&&Math.abs(item.y-y)<72)){x+=45;y+=85;}
  }
  Object.assign(card,{x,y});board().cards.push(card);
+}
+function positionFromOrigin(card){
+ const source=cardBy(card.origin);
+ if(!source)return null;
+ const points=rects();
+ const x=source.x+280*sizes[source.size]+66;
+ const width=280*sizes[card.size],height=(card.type==='error'?360:200)*sizes[card.size];
+ let y=source.y;
+ const area=board().cards.map(item=>points.get(item.id)||{x:item.x,y:item.y,w:280*sizes[item.size],h:240*sizes[item.size]});
+ for(const rect of area.sort((a,b)=>a.y-b.y)){
+  if(x<rect.x+rect.w+20&&x+width>rect.x-20&&y<rect.y+rect.h+20&&y+height>rect.y-20)y=rect.y+rect.h+28;
+ }
+ return {x,y};
 }
 function quickNote(position){
  finishInline(true);
@@ -651,21 +721,24 @@ function quickNote(position){
  beginInline(host,card);
  inlineEdit.input.select();
 }
-function editCard(type,existing,position){
+function editCard(type,existing,position,draft){
  finishInline(true);
  const target=board();
- const card=existing?clone(existing):newCard(type);
- const language=type==='code'?'<label class="field">Lenguaje<select name="lang">'+options(languages,card.lang)+'</select></label>':'';
- const code=type==='code'?'<label class="field">Código<textarea name="code" class="code-input" maxlength="30000" spellcheck="false" placeholder="Escribe o pega tu código">'+esc(card.code)+'</textarea></label><div class="field">Vista con resaltado<pre class="highlight-preview" id="live-code"></pre></div>':'';
+ const card=existing?clone(existing):{...newCard(type),...draft};
+ const withCode=type==='code'||type==='error';
+ const language=withCode?'<label class="field">Lenguaje<select name="lang">'+options(languages,card.lang)+'</select></label>':'';
+ const code=withCode?'<label class="field">'+(type==='error'?'Código que falló (opcional)':'Código')+'<textarea name="code" class="code-input" maxlength="30000" spellcheck="false" placeholder="Escribe o pega tu código">'+esc(card.code)+'</textarea></label><div class="field">Vista con resaltado<pre class="highlight-preview" id="live-code"></pre></div>':'';
+ const message=type==='error'?'<label class="field">Mensaje o síntoma<textarea name="message" maxlength="4000" placeholder="Ej. NameError: name total is not defined">'+esc(card.message)+'</textarea></label>':'';
+ const fix=type==='error'?'<label class="field">Solución<textarea name="fix" maxlength="14000" placeholder="¿Qué hiciste para corregirlo?">'+esc(card.fix)+'</textarea></label>':'';
  const tasks=type==='task'?'<label class="field">Tareas<small>Escribe una tarea por línea.</small><textarea name="tasks" maxlength="18000" placeholder="Practicar con un ejemplo">'+esc(card.tasks.map(t=>t.text).join('\n'))+'</textarea></label>':'';
  const remove=existing&&!existing.courseGroup?'<button type="button" class="secondary danger" id="delete-card">Eliminar</button>':'';
  showDialog(existing?'Editar '+kinds[type].toLowerCase():'Crear '+kinds[type].toLowerCase(),
   '<form id="card-form"><div class="fields"><label class="field">'+(type==='flash'?'Pregunta':'Título')+'<input name="title" maxlength="120" required autofocus placeholder="'+(type==='flash'?'Ej. ¿Cuándo se ejecuta else?':'¿Qué aprendiste?')+'" value="'+esc(card.title)+'"></label>'+
   '<div class="field-grid"><label class="field">Color<select name="color">'+options(colors,card.color)+'</select></label><label class="field">Tamaño en el lienzo<select name="size">'+options({detail:'Detalle · 65%',normal:'Normal',large:'Grande · 130%'},card.size)+'</select></label></div>'+
-  '<label class="field">'+(type==='code'?'Explicación (opcional)':type==='flash'?'Respuesta':'Apuntes')+'<textarea name="text" maxlength="14000" '+(type==='flash'?'required':'')+' placeholder="Escribe con tus propias palabras…">'+esc(card.text)+'</textarea></label>'+language+code+tasks+
+  message+'<label class="field">'+(type==='code'?'Explicación (opcional)':type==='flash'?'Respuesta':type==='error'?'Causa':'Apuntes')+'<textarea name="text" maxlength="14000" '+(type==='flash'?'required':'')+' placeholder="Escribe con tus propias palabras…">'+esc(card.text)+'</textarea></label>'+fix+language+code+tasks+
   '</div><div class="actions">'+remove+'<button type="button" class="secondary" data-action="close">Cancelar</button><button class="primary" type="submit">Guardar</button></div></form>');
  const form=$('card-form');
- if(type==='code'){
+ if(withCode){
   const input=form.elements.code,lang=form.elements.lang;
   const preview=()=>$('live-code').innerHTML=highlight(input.value,lang.value)||'Tu código aparecerá aquí';
   input.addEventListener('input',preview);lang.addEventListener('change',preview);preview();
@@ -677,7 +750,8 @@ function editCard(type,existing,position){
   if(!title){form.elements.title.focus();return;}
   Object.assign(card,{title,text:fields.get('text'),color:fields.get('color'),size:fields.get('size')});
   if(type==='flash'&&existing&&(existing.title!==card.title||existing.text!==card.text)){card.due=0;card.streak=0;}
-  if(type==='code')Object.assign(card,{lang:fields.get('lang'),code:fields.get('code')});
+  if(withCode)Object.assign(card,{lang:fields.get('lang'),code:fields.get('code')});
+  if(type==='error')Object.assign(card,{message:fields.get('message'),fix:fields.get('fix')});
   if(type==='task'){
    const previous=card.tasks.slice();
    card.tasks=fields.get('tasks').split(/\r?\n/).map(t=>t.trim().slice(0,500)).filter(Boolean).slice(0,200).map(text=>{
@@ -688,7 +762,10 @@ function editCard(type,existing,position){
   if(existing){
    const i=target.cards.findIndex(c=>c.id===card.id);
    target.cards[i]=card;
-  }else placeCard(card,position);
+  }else{
+   placeCard(card,position||positionFromOrigin(card));
+   if(target.cards.some(source=>source.id===card.origin&&source.id!==card.id))target.links.push([card.origin,card.id]);
+  }
   selected=card.id;dialog.close();save();render();
   if(!existing&&mode==='map')focusCard(card);
  };
@@ -719,6 +796,11 @@ function editBoard(existing){
  });
 }
 function focusCard(card){
+ if(!card)return;
+ const folded=collapsedGroup(card);
+ if(folded){
+  board().collapsed=board().collapsed.filter(group=>group!==folded);save();render();
+ }
  const box=rects().get(card.id);
  if(!box)return;
  const width=viewport.clientWidth,height=viewport.clientHeight;
@@ -733,7 +815,7 @@ function search(){
  const input=$('search-input');
  function results(){
   const query=normalize(input.value.trim());
-  const matches=data.boards.flatMap(b=>b.cards.filter(c=>normalize([b.title,c.title,c.text,c.code,c.lang,c.course?.nombreRuta,c.course?.ejemplo?.codigo,...(c.course?.pasos||[]).flatMap(step=>[step.titulo,step.idea]),...(c.tasks||[]).map(t=>t.text)].join(' ')).includes(query)).map(c=>({b,c}))).slice(0,50);
+  const matches=data.boards.flatMap(b=>b.cards.filter(c=>normalize([b.title,c.title,c.text,c.code,c.lang,c.message,c.fix,c.course?.nombreRuta,c.course?.ejemplo?.codigo,...(c.course?.pasos||[]).flatMap(step=>[step.titulo,step.idea]),...(c.tasks||[]).map(t=>t.text)].join(' ')).includes(query)).map(c=>({b,c}))).slice(0,50);
   $('results').innerHTML=matches.length?matches.map(({b,c})=>'<button class="result" data-action="locate" data-board="'+b.id+'" data-card="'+c.id+'"><strong>'+esc(c.title)+'</strong><small>'+esc(b.title)+' · '+kinds[c.type]+'</small></button>').join(''):'<p>No se encontraron apuntes.</p>';
  }
  input.addEventListener('input',results);
@@ -741,7 +823,7 @@ function search(){
  results();
 }
 function help(){
- showDialog('Controles del lienzo','<dl class="help-list"><dt>Escribir directamente</dt><dd>Pulsa el título, el texto o el código. Haz clic fuera o usa Ctrl + Enter para guardar y Esc para cancelar. Escribe **negrita** y <code>&#96;código&#96;</code> para dar formato a tus apuntes.</dd><dt>Capturar una idea</dt><dd>Pulsa N o haz doble clic en el fondo del lienzo para crear una nota y empezar a escribir.</dd><dt>Moverse por el lienzo</dt><dd>Arrastra el fondo o mantén Espacio mientras arrastras sobre una tarjeta. Para mover una tarjeta, agarra su franja superior. Con el lienzo enfocado puedes usar las flechas, + y −. El botón de la casa te devuelve al inicio del tablero.</dd><dt>Conectar y repasar</dt><dd>Pulsa Conectar y elige dos tarjetas para unirlas. Usa Ctrl + K para buscar y crea fichas de pregunta y respuesta para practicar desde Repaso.</dd></dl>');
+ showDialog('Controles del lienzo','<dl class="help-list"><dt>Escribir directamente</dt><dd>Pulsa el título, el texto o el código. Haz clic fuera o usa Ctrl + Enter para guardar y Esc para cancelar. Pulsa N para crear una nota.</dd><dt>Moverse por el lienzo</dt><dd>Arrastra el fondo o mantén Espacio mientras arrastras sobre una tarjeta. Para mover una tarjeta, agarra su franja superior. El botón de la casa te devuelve al inicio.</dd><dt>Estudiar desde el mapa</dt><dd>Puedes plegar una ruta, registrar errores desde una lección o abrir un reto en el editor del curso. En Apuntes puedes filtrar tus errores, fichas y retos pendientes.</dd><dt>Crear fichas desde lo que lees</dt><dd>Selecciona un fragmento mientras editas un apunte o desde el resumen de una lección y pulsa Crear ficha. Puedes ajustar la respuesta antes de guardar y volver al origen desde Repaso.</dd></dl>');
 }
 function exportData(){
  finishInline(true);
@@ -773,6 +855,38 @@ async function copyCode(card){
  }
  notify('Código copiado.');
 }
+function selectionIn(article){
+ const edited=inlineEdit?.host.closest('.card')===article?inlineEdit?.input:null;
+ if(edited&&edited.selectionStart!==edited.selectionEnd){
+  return edited.value.slice(edited.selectionStart,edited.selectionEnd).trim();
+ }
+ const selection=window.getSelection();
+ return selection?.anchorNode&&selection.focusNode&&article.contains(selection.anchorNode)&&article.contains(selection.focusNode)
+  ?selection.toString().trim():'';
+}
+document.addEventListener('pointerdown',event=>{
+ flashSelection=null;
+ const button=event.target.closest('[data-action=from-flash]');
+ if(!button)return;
+ const article=button.closest('.card');
+ flashSelection={id:article.dataset.id,text:selectionIn(article)};
+},true);
+function flashFrom(card,article){
+ const text=(flashSelection?.id===card.id?flashSelection.text:'')||selectionIn(article)||card.text.trim()
+  ||card.fix?.trim()||card.course?.pasos.find(paso=>paso.idea)?.idea||card.code.trim();
+ flashSelection=null;
+ editCard('flash',null,null,{origin:card.id,text:text.slice(0,14000)});
+}
+function showOrigin(card){
+ const origin=cardBy(card?.origin);
+ if(!origin)return;
+ setMode('map');focusCard(origin);
+}
+function toggleMastery(card){
+ if(!card?.course)return;
+ card.mastered=!card.mastered;save();render();
+ document.querySelector('.card[data-id="'+card.id+'"] [data-action=mastery]')?.focus({preventScroll:true});
+}
 document.addEventListener('click',event=>{
  const el=event.target.closest('[data-action]');
  const article=event.target.closest('.card'),card=article?cardBy(article.dataset.id):null;
@@ -783,6 +897,10 @@ document.addEventListener('click',event=>{
    map:()=>setMode('map'),list:()=>setMode('list'),review:()=>setMode('review'),fit,home:openBoardView,in:()=>zoomAt(camera.z*1.22),out:()=>zoomAt(camera.z/1.22),
    board:()=>switchBoard(el.dataset.board),'new-board':()=>editBoard(),'edit-board':()=>editBoard(board()),
    add:()=>editCard(el.dataset.kind),'edit-card':()=>editCard(card.type,card),copy:()=>copyCode(card),unlink:()=>removeLink(Number(el.dataset.edge)),
+   'from-error':()=>editCard('error',null,null,{origin:card.id,lang:card.course.ejemplo?.lang||(Object.hasOwn(languages,card.course.ruta)?card.course.ruta:'text')}),
+   'from-flash':()=>flashFrom(card,article),'view-origin':()=>showOrigin(card),'review-origin':()=>showOrigin(cardBy(reviewId)),
+   'branch-toggle':()=>toggleBranch(card),mastery:()=>toggleMastery(card),
+   'notes-filter':()=>{notesFilter=el.dataset.filter;render();el.focus({preventScroll:true});},
    'task-add':()=>addTask(card),
    'review-show':()=>{reviewAnswer=true;renderReview();$('review').querySelector('[data-action=review-known]')?.focus();},
    'review-known':()=>gradeReview(true),'review-again':()=>gradeReview(false),
