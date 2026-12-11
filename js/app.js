@@ -11,7 +11,7 @@
 (function () {
   'use strict';
 
-  const { Rutas, Mapa, Certificados, Motores, Progreso, Logros, Iconos, formatearTexto, resaltar } = globalThis;
+  const { Rutas, Mapa, Certificados, Motores, Progreso, Logros, Iconos, BitacoraCurso, formatearTexto, resaltar } = globalThis;
 
   const ESPERA_AUTOGUARDADO_MS = 400;
   const MAXIMO_LINEAS_CONSOLA = 200;
@@ -1859,6 +1859,7 @@
     actualizarProgreso(
       Progreso.marcarCompletado(estado.progreso, clave, Progreso.fechaLocal(new Date()))
     );
+    BitacoraCurso.publicar(ALMACEN, estado.ruta, leccionActual(), estado.progreso, Progreso.clavePaso);
     const despues = Progreso.puntos(estado.progreso);
     const nivelAntes = Progreso.nivelDe(antes).nivel;
     const nivelDespues = Progreso.nivelDe(despues).nivel;
@@ -2077,6 +2078,11 @@
     }
   }
 
+  for (const ruta of Rutas.todas()) {
+    for (const leccion of ruta.lecciones) {
+      BitacoraCurso.publicar(ALMACEN, ruta, leccion, estado.progreso, Progreso.clavePaso);
+    }
+  }
   conectarEventos();
   restaurarRutaAbierta();
   alCambiarDireccion();
