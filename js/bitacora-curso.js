@@ -46,6 +46,7 @@
       nombreRuta: ruta.titulo,
       leccion: leccion.id,
       titulo: leccion.titulo,
+      orden: ruta.lecciones.indexOf(leccion),
       total: leccion.pasos.length,
       pasos: hechos.map((paso) => ({ id: paso.id, titulo: paso.titulo, idea: ideaDelPaso(paso) })),
       ejemplo: hechos.map((paso) => ejemploDelPaso(ruta, paso)).find(Boolean) || null,
@@ -89,7 +90,9 @@
       const ejemplo = dato.ejemplo;
       return {
         ruta: dato.ruta, nombreRuta: dato.nombreRuta.slice(0, 80), leccion: dato.leccion,
-        titulo: dato.titulo.slice(0, 120), total: Math.max(pasos.length, Math.min(100, dato.total)),
+        titulo: dato.titulo.slice(0, 120),
+        orden: Number.isInteger(dato.orden) && dato.orden >= 0 ? Math.min(9999, dato.orden) : 9999,
+        total: Math.max(pasos.length, Math.min(100, dato.total)),
         pasos,
         ejemplo: ejemplo && Object.values(lenguajes).includes(ejemplo.lang) && typeof ejemplo.codigo === 'string'
           ? { lang: ejemplo.lang, codigo: ejemplo.codigo.slice(0, 620) } : null,
