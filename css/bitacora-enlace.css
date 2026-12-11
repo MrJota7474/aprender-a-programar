@@ -1,0 +1,11 @@
+.bitacora-enlace {
+  flex: 0 0 auto;
+  padding: 0.3rem 0.65rem;
+  border: 1px solid currentColor;
+  border-radius: 0.5rem;
+  color: inherit;
+  font-size: 0.875rem;
+  text-decoration: none;
+}
+.bitacora-enlace:hover { text-decoration: underline; }
+.bitacora-enlace:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
